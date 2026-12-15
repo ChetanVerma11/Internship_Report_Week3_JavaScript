@@ -1,0 +1,159 @@
+/* ---------- Colour scheme & base ---------- */
+:root {
+  --primary: #4f46e5; --primary-dark: #3730a3; --accent: #ec4899;
+  --bg: #f8fafc; --card-bg: #ffffff; --text: #1e293b; --muted: #64748b;
+  --header-bg: #4f46e5; --footer-bg: #1e293b; --border: #cbd5e1;
+  --radius: 12px;
+  --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+/* Week 3: dark theme (switched on by JavaScript with data-theme="dark") */
+[data-theme="dark"] {
+  --primary: #818cf8; --primary-dark: #6366f1;
+  --bg: #0f172a; --card-bg: #1e293b; --text: #e2e8f0; --muted: #94a3b8;
+  --header-bg: #312e81; --footer-bg: #020617; --border: #475569;
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  transition: background 0.3s, color 0.3s;
+}
+
+h2 { font-size: 1.9rem; color: var(--primary); margin-bottom: 1rem; }
+section { max-width: 1100px; margin: 0 auto; padding: 4rem 1.5rem; }
+
+/* ---------- Header & navigation ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 1rem; padding: 1rem 2rem;
+  background: var(--header-bg); color: #fff;
+  box-shadow: var(--shadow);
+}
+.logo { font-size: 1.5rem; }
+.logo span { color: #fbcfe8; }
+.nav-links { display: flex; gap: 1.5rem; list-style: none; }
+.nav-links a {
+  color: #fff; text-decoration: none; font-weight: 600;
+  padding-bottom: 4px; border-bottom: 2px solid transparent;
+  transition: border-color 0.3s, color 0.3s;
+}
+.nav-links a:hover { color: #fbcfe8; border-color: #fbcfe8; }
+
+/* Week 3: theme button */
+.theme-btn {
+  padding: 0.4rem 1rem; border: 2px solid #fff; border-radius: 50px;
+  background: transparent; color: #fff;
+  font-family: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+.theme-btn:hover { background: #fff; color: var(--primary-dark); }
+
+/* ---------- Buttons (hover effect) ---------- */
+.btn {
+  display: inline-block; padding: 0.7rem 1.6rem;
+  background: var(--accent); color: #fff;
+  border: none; border-radius: 50px;
+  font-family: inherit; font-size: 1rem; font-weight: 600;
+  text-decoration: none; cursor: pointer;
+  transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+.btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+}
+
+/* ---------- About ---------- */
+.about { display: flex; align-items: center; gap: 3rem; }
+.avatar {
+  width: 200px; height: 200px; object-fit: cover;
+  border-radius: 50%; border: 5px solid var(--accent);
+  box-shadow: var(--shadow);
+}
+.about-text p { margin-bottom: 1.5rem; color: var(--muted); }
+
+/* ---------- Skills ---------- */
+.skill-list { display: flex; flex-wrap: wrap; gap: 0.8rem; list-style: none; }
+.skill-list li {
+  background: var(--card-bg); color: var(--primary);
+  padding: 0.5rem 1.2rem; border: 2px solid var(--primary);
+  border-radius: 50px; font-weight: 600;
+  transition: background 0.3s, color 0.3s;
+}
+.skill-list li:hover { background: var(--primary); color: #fff; }
+
+/* ---------- Projects: Flexbox cards ---------- */
+.card-container { display: flex; gap: 1.5rem; }
+.card {
+  flex: 1;
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden; padding-bottom: 1.5rem;
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.15); }
+.card img { width: 100%; height: auto; display: block; }
+.card h3, .card p, .card .btn { margin: 1rem 1.2rem 0; }
+.card p { color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- Contact form ---------- */
+.contact form {
+  display: flex; flex-direction: column; max-width: 600px;
+  background: var(--card-bg); padding: 2rem;
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  transition: background 0.3s;
+}
+.contact label { font-weight: 600; margin: 0.8rem 0 0.3rem; }
+.contact input, .contact textarea {
+  padding: 0.8rem; border: 2px solid var(--border); border-radius: 8px;
+  background: var(--bg); color: var(--text);
+  font-family: inherit; font-size: 1rem;
+  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+}
+.contact input:focus, .contact textarea:focus {
+  outline: none; border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+.contact .btn { margin-top: 1.5rem; align-self: flex-start; }
+
+/* Week 3: form error / success messages */
+.contact input.invalid { border-color: #dc2626; }
+.error-msg { color: #dc2626; font-size: 0.9rem; font-weight: 600; min-height: 1.4rem; margin-top: 0.3rem; }
+.success-msg { color: #16a34a; font-weight: 600; margin-top: 1rem; }
+[data-theme="dark"] .error-msg { color: #f87171; }
+[data-theme="dark"] .success-msg { color: #4ade80; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  text-align: center; padding: 1.5rem;
+  background: var(--footer-bg); color: #cbd5e1; font-size: 0.9rem;
+}
+
+/* Week 3: back to top button (hidden until the page is scrolled) */
+.back-to-top {
+  position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 20;
+  width: 48px; height: 48px; border: none; border-radius: 50%;
+  background: var(--accent); color: #fff; font-size: 1.4rem; font-weight: 700;
+  cursor: pointer; box-shadow: var(--shadow);
+  opacity: 0; visibility: hidden; transform: translateY(10px);
+  transition: opacity 0.3s, visibility 0.3s, transform 0.3s, background 0.3s;
+}
+.back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover { background: var(--primary-dark); }
+
+/* ---------- Responsive: tablet & phone ---------- */
+@media (max-width: 768px) {
+  .site-header { flex-direction: column; gap: 0.5rem; padding: 1rem; }
+  .nav-links { gap: 1rem; }
+  .about { flex-direction: column; text-align: center; gap: 1.5rem; }
+  .card-container { flex-direction: column; }
+  section { padding: 3rem 1rem; }
+  .contact form { padding: 1.2rem; }
+}

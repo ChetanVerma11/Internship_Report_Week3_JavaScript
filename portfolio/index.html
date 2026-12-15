@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Chetan Verma, aspiring web developer">
+  <title>Chetan Verma | Web Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="logo">Chetan<span>.dev</span></h1>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <!-- Week 3: dark / light mode button -->
+    <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch colour theme">🌙 Dark</button>
+  </header>
+
+  <main>
+    <section id="about" class="about">
+      <img src="images/profile.jpg" width="200" height="200" alt="Profile picture of Chetan Verma" class="avatar">
+      <div class="about-text">
+        <h2>About Me</h2>
+        <p>Hello! I am <strong>Chetan Verma</strong>, a web development intern who enjoys turning ideas into clean, responsive websites. I am learning HTML, CSS and JavaScript and building small projects to practise.</p>
+        <a href="#contact" class="btn">Get in Touch</a>
+      </div>
+    </section>
+
+    <section id="skills" class="skills">
+      <h2>Skills</h2>
+      <ul class="skill-list">
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>Flexbox &amp; Grid</li>
+        <li>JavaScript (Basics)</li>
+        <li>Git &amp; GitHub</li>
+        <li>Responsive Design</li>
+      </ul>
+    </section>
+
+    <section id="projects" class="projects">
+      <h2>Projects</h2>
+      <div class="card-container">
+        <article class="card">
+          <img src="images/project1.jpg" width="300" height="180" alt="Screenshot of the Weather App project">
+          <h3>Weather App</h3>
+          <p>Shows the current temperature and forecast for any city.</p>
+          <a href="#" class="btn">View Project</a>
+        </article>
+        <article class="card">
+          <img src="images/project2.jpg" width="300" height="180" alt="Screenshot of the Task Manager project">
+          <h3>Task Manager</h3>
+          <p>A simple to-do list to add, complete and delete daily tasks.</p>
+          <a href="#" class="btn">View Project</a>
+        </article>
+        <article class="card">
+          <img src="images/project3.jpg" width="300" height="180" alt="Screenshot of the Recipe Finder project">
+          <h3>Recipe Finder</h3>
+          <p>Search recipes by ingredient and view step-by-step instructions.</p>
+          <a href="#" class="btn">View Project</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact Me</h2>
+      <!-- Week 3: novalidate lets our own JavaScript show the error message -->
+      <form id="contact-form" action="#" method="post" novalidate>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" aria-describedby="email-error">
+        <span id="email-error" class="error-msg" role="alert"></span>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Write your message here"></textarea>
+
+        <button type="submit" class="btn">Send Message</button>
+        <p id="form-success" class="success-msg" hidden>Thank you! Your message looks good.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Chetan Verma. All rights reserved.</p>
+  </footer>
+
+  <!-- Week 3: back to top button -->
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
